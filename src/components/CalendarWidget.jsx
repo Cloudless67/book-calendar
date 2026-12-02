@@ -5,6 +5,7 @@ dayjs.locale('ko');
 import { useAtomValue } from 'jotai';
 import { readingsAtom, statsAtom } from '../store';
 import ShareModal from './ShareModal';
+import YearlyRecap from './YearlyRecap';
 import CalendarHeader from './CalendarHeader';
 import CalendarDayCell from './CalendarDayCell';
 
@@ -72,6 +73,10 @@ const CalendarWidget = ({ onOpenModal }) => {
         onOpenShareModal={() => setIsShareModalOpen(true)}
         onOpenRecordModal={() => onOpenModal()}
       />
+
+      {currentDate.month() === 11 && !monthStart.isAfter(dayjs(), 'month') && (
+        <YearlyRecap readings={readings} year={currentDate.year()} throughDate={dayjs().format(dateFormat)} />
+      )}
 
       <div className="grid grid-cols-7 gap-0 lg:gap-4 mb-4">
         {['일', '월', '화', '수', '목', '금', '토'].map((day, idx) => (

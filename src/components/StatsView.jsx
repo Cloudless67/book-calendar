@@ -4,6 +4,7 @@ import { useAtomValue } from 'jotai';
 import { statsAtom, readingsAtom, booksAtom } from '../store';
 import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { TrendingUp, Award, Target, Flame } from 'lucide-react';
+import YearlyRecap from './YearlyRecap';
 
 const COLORS = ['#6366F1', '#818CF8', '#A5B4FC', '#C7D2FE', '#E0E7FF'];
 
@@ -144,6 +145,10 @@ const StatsView = () => {
           ))}
         </div>
       </header>
+
+      {isYear && (
+        <YearlyRecap readings={readings} year={thisYear} throughDate={dayjs().format('YYYY-MM-DD')} />
+      )}
 
       {/* 요약 강조 패널 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
