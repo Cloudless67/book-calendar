@@ -4,7 +4,7 @@ import { useAtomValue } from 'jotai';
 import { statsAtom, readingsAtom, booksAtom } from '../store';
 import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { TrendingUp, Award, Target, Flame } from 'lucide-react';
-import YearlyRecap from './YearlyRecap';
+import { Link } from 'react-router-dom';
 
 const COLORS = ['#6366F1', '#818CF8', '#A5B4FC', '#C7D2FE', '#E0E7FF'];
 
@@ -147,7 +147,7 @@ const StatsView = () => {
       </header>
 
       {isYear && (
-        <YearlyRecap readings={readings} year={thisYear} throughDate={dayjs().format('YYYY-MM-DD')} />
+        <Link to={`/recap/${thisYear}`} state={{ from: "/stats" }} className="mb-5 flex items-center justify-between rounded-xl bg-indigo-950 px-5 py-4 font-bold text-white"><span>{thisYear} 독서 리캡</span><span>보러 가기 →</span></Link>
       )}
 
       {/* 요약 강조 패널 */}

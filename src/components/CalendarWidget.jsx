@@ -5,7 +5,7 @@ dayjs.locale('ko');
 import { useAtomValue } from 'jotai';
 import { readingsAtom, statsAtom } from '../store';
 import ShareModal from './ShareModal';
-import YearlyRecap from './YearlyRecap';
+import { Link } from 'react-router-dom';
 import CalendarHeader from './CalendarHeader';
 import CalendarDayCell from './CalendarDayCell';
 
@@ -75,7 +75,7 @@ const CalendarWidget = ({ onOpenModal }) => {
       />
 
       {currentDate.month() === 11 && !monthStart.isAfter(dayjs(), 'month') && (
-        <YearlyRecap readings={readings} year={currentDate.year()} throughDate={dayjs().format(dateFormat)} />
+        <Link to={`/recap/${currentDate.year()}`} state={{ from: "/" }} className="mb-5 flex items-center justify-between rounded-xl bg-indigo-950 px-5 py-4 font-bold text-white"><span>{currentDate.year()} 독서 리캡</span><span>보러 가기 →</span></Link>
       )}
 
       <div className="grid grid-cols-7 gap-0 lg:gap-4 mb-4">

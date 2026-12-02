@@ -4,6 +4,7 @@ import { useAtom, useSetAtom } from 'jotai';
 import { loadReadingsAtom, loadBooksAtom, userAtom, isAuthLoadedAtom } from './store';
 import { supabase } from './lib/supabase';
 import { Smartphone, Download } from 'lucide-react';
+import YearlyRecap from './components/YearlyRecap';
 import Sidebar from './components/Sidebar';
 import StatsWidget from './components/StatsWidget';
 import CalendarWidget from './components/CalendarWidget';
@@ -103,6 +104,10 @@ function App() {
     return <div className="flex min-h-dvh bg-slate-50/50 items-center justify-center"></div>;
   }
   
+  if (/^\/recap\/\d{4}\/?$/.test(location.pathname)) {
+    return <Routes><Route path="/recap/:year" element={<YearlyRecap key={location.pathname} />} /></Routes>;
+  }
+
   return (
     <div className="flex min-h-dvh bg-slate-50/50 pb-16 md:pb-0 overflow-x-hidden w-full relative">
       {isLoginModalOpen && <LoginModal onClose={() => setIsLoginModalOpen(false)} />}
