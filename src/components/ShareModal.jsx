@@ -138,12 +138,16 @@ const ShareModal = ({ isOpen, onClose, currentDate, readings, stats }) => {
     canvas.height = height;
     const ctx = canvas.getContext('2d');
 
+    // Canvas needs resolved colors from the same theme as the preview.
+    const theme = getComputedStyle(document.documentElement);
+    const color = name => theme.getPropertyValue(`--color-${name}`).trim();
+
     // Background
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, width, height);
 
     // Outer border
-    ctx.strokeStyle = '#f1f5f9';
+    ctx.strokeStyle = color('slate-100');
     ctx.lineWidth = 2;
     ctx.strokeRect(1, 1, width - 2, height - 2);
 
@@ -175,18 +179,18 @@ const ShareModal = ({ isOpen, onClose, currentDate, readings, stats }) => {
     ctx.fillText('📚', 70, 95);
 
     ctx.font = 'bold 40px sans-serif';
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = color('slate-900');
     ctx.fillText('Book', 130, 95);
     const bookWidth = ctx.measureText('Book').width;
-    ctx.fillStyle = '#2563eb';
+    ctx.fillStyle = color('primary-600');
     ctx.fillText('Log', 130 + bookWidth, 95);
 
     // Right Header
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = color('slate-900');
     ctx.font = 'bold 28px sans-serif';
     ctx.fillText(currentDate.format('YYYY년 M월'), width - 70, 85);
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = color('slate-500');
     ctx.font = '500 22px sans-serif';
     ctx.fillText('나의 독서 여정', width - 70, 118);
 
@@ -231,7 +235,7 @@ const ShareModal = ({ isOpen, onClose, currentDate, readings, stats }) => {
       const dayNumber = day.format('D');
 
       if (!isCurrentMonth) {
-        drawRoundRect(x, y, cellWidth, cellHeight, 18, '#f8fafc', '#f1f5f9');
+        drawRoundRect(x, y, cellWidth, cellHeight, 18, color('slate-50'), color('slate-100'));
         return;
       }
 
@@ -303,9 +307,9 @@ const ShareModal = ({ isOpen, onClose, currentDate, readings, stats }) => {
           ctx.restore();
         }
       } else if (isToday) {
-        drawRoundRect(x, y, cellWidth, cellHeight, 18, '#ffffff', '#93c5fd', 3);
+        drawRoundRect(x, y, cellWidth, cellHeight, 18, '#ffffff', color('primary-300'), 3);
         ctx.font = 'bold 22px sans-serif';
-        ctx.fillStyle = '#3b82f6';
+        ctx.fillStyle = color('primary-500');
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.fillText(dayNumber, x + 12, y + 10);
@@ -315,9 +319,9 @@ const ShareModal = ({ isOpen, onClose, currentDate, readings, stats }) => {
         ctx.textBaseline = 'middle';
         ctx.fillText('TODAY', x + cellWidth / 2, y + cellHeight / 2 + 6);
       } else {
-        drawRoundRect(x, y, cellWidth, cellHeight, 18, '#f1f5f9');
+        drawRoundRect(x, y, cellWidth, cellHeight, 18, color('slate-100'));
         ctx.font = '500 22px sans-serif';
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = color('slate-400');
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.fillText(dayNumber, x + 12, y + 10);
@@ -325,7 +329,7 @@ const ShareModal = ({ isOpen, onClose, currentDate, readings, stats }) => {
     });
 
     // Footer Divider Line
-    ctx.strokeStyle = '#f1f5f9';
+    ctx.strokeStyle = color('slate-100');
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(70, footerTopY);
@@ -337,35 +341,35 @@ const ShareModal = ({ isOpen, onClose, currentDate, readings, stats }) => {
     // Stat 1: 완독
     ctx.textAlign = 'center';
     ctx.font = '500 20px sans-serif';
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = color('slate-400');
     ctx.fillText('완독', 140, statsY);
     ctx.font = 'bold 36px sans-serif';
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = color('slate-900');
     ctx.fillText(`${completedBooks}권`, 140, statsY + 45);
 
     // Stat 2: 총 페이지
     ctx.font = '500 20px sans-serif';
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = color('slate-400');
     ctx.fillText('총 페이지', 310, statsY);
     ctx.font = 'bold 36px sans-serif';
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = color('slate-900');
     ctx.fillText(`${totalPages}p`, 310, statsY + 45);
 
     // Stat 3: 연속
     ctx.font = '500 20px sans-serif';
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = color('slate-400');
     ctx.fillText('연속', 470, statsY);
     ctx.font = 'bold 36px sans-serif';
-    ctx.fillStyle = '#2563eb';
+    ctx.fillStyle = color('primary-600');
     ctx.fillText(`${streak}일`, 470, statsY + 45);
 
     // Right footer brand info
     ctx.textAlign = 'right';
     ctx.font = '20px sans-serif';
-    ctx.fillStyle = '#cbd5e1';
+    ctx.fillStyle = color('slate-300');
     ctx.fillText('책 읽는 습관을 시각적으로 관리하세요.', width - 70, statsY + 12);
     ctx.font = 'bold 24px sans-serif';
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = color('slate-400');
     ctx.fillText('booklog.cloudles.blog', width - 70, statsY + 47);
 
     return canvas.toDataURL('image/png');

@@ -6,7 +6,7 @@ import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, ResponsiveContainer, B
 import { TrendingUp, Award, Target, Flame } from 'lucide-react';
 import YearlyRecap from './YearlyRecap';
 
-const COLORS = ['#6366F1', '#818CF8', '#A5B4FC', '#C7D2FE', '#E0E7FF'];
+const COLORS = ['var(--color-primary-500)', 'var(--color-primary-300)', 'var(--color-emerald-500)', 'var(--color-amber-400)', 'var(--color-primary-900)'];
 
 const getPagesRead = (r) => {
   const delta = (r.endPage !== undefined && r.startPage !== undefined)
@@ -210,7 +210,7 @@ const StatsView = () => {
                   </Pie>
                   <RechartsTooltip 
                     contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)' }}
-                    itemStyle={{ color: '#1e293b', fontWeight: 'bold' }}
+                    itemStyle={{ color: 'var(--color-slate-800)', fontWeight: 'bold' }}
                     formatter={(value, name, props) => [`${props.payload.percentage}% (${value}권)`, name]}
                   />
                 </PieChart>
@@ -237,14 +237,14 @@ const StatsView = () => {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-slate-200)" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-slate-500)' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-slate-500)' }} allowDecimals={false} />
                 <RechartsTooltip 
-                   cursor={{ fill: '#f1f5f9' }}
+                   cursor={{ fill: 'var(--color-slate-100)' }}
                    contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}
                 />
-                <Bar dataKey="읽은책" fill="#6366F1" radius={[6, 6, 0, 0]} barSize={isYear ? 20 : 40} />
+                <Bar dataKey="읽은책" fill="var(--color-primary-500)" radius={[6, 6, 0, 0]} barSize={isYear ? 20 : 40} />
               </BarChart>
             </ResponsiveContainer>
           </div>
