@@ -86,7 +86,8 @@ const CalendarWidget = ({ onOpenModal }) => {
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-0 lg:gap-3 flex-1">
+      {/* Touching cells share a 1px border below the desktop breakpoint. */}
+      <div className="grid grid-cols-7 max-lg:pt-px max-lg:pl-px lg:gap-3 flex-1">
         {days.map((day, idx) => {
           const formattedDate = day.format(dateFormat);
           const todaysReadings = readings.filter(r => r.date === formattedDate);

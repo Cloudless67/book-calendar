@@ -64,7 +64,7 @@ const CalendarDayCell = ({
         onMouseEnter(day);
       }}
       className={`
-        min-h-[80px] lg:min-h-[100px] border rounded-none lg:rounded-2xl p-1 lg:p-2 transition-all duration-300 relative group cursor-pointer flex flex-col
+        min-h-[80px] lg:min-h-[100px] max-lg:-mt-px max-lg:-ml-px border rounded-none lg:rounded-2xl p-1 lg:p-2 transition-colors duration-300 relative group cursor-pointer flex flex-col
         ${isInDragRange ? (isDragStartOrEnd ? 'bg-primary-100 border-primary-300 ring-2 ring-primary-400 z-10' : 'bg-primary-50/70 border-primary-200 text-primary-900') : (!isCurrentMonth ? 'opacity-40 bg-slate-50/50 border-transparent' : 'bg-white border-slate-100 hover:border-primary-200 hover:shadow-md')}
         ${isToday && !isInDragRange ? 'ring-2 ring-primary-500 border-transparent z-10' : ''}
         ${showPicker ? 'z-50' : 'hover:z-40'}
