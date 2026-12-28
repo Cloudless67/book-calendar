@@ -163,7 +163,7 @@ const LibraryDetailModal = ({ isOpen, onClose, record, onContinueRecording }) =>
             {/* Memo Section */}
             <section>
               <div className="flex items-center gap-2 mb-3">
-                <div className="bg-indigo-100 text-indigo-600 p-1.5 rounded-lg"><BookOpen size={16} /></div>
+                <div className="bg-primary-100 text-primary-600 p-1.5 rounded-lg"><BookOpen size={16} /></div>
                 <h3 className="text-base font-bold text-slate-800">나만의 메모</h3>
               </div>
               <textarea 
@@ -188,15 +188,16 @@ const LibraryDetailModal = ({ isOpen, onClose, record, onContinueRecording }) =>
                   </div>
                 ) : (
                   quotes.map(q => (
-                    <div key={q.id} className="group flex justify-between bg-white border border-slate-100 p-4 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
-                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-400 rounded-l-2xl"></div>
-                      <div className="flex-1 pl-2">
-                        <p className="text-slate-700 text-sm leading-relaxed mb-2">"{q.text}"</p>
-                        {q.page && <span className="text-xs font-semibold text-slate-400 bg-slate-50 px-2 py-0.5 rounded-md">p. {q.page}</span>}
+                    <div key={q.id} className="flex items-start gap-2 rounded-2xl bg-primary-50 p-4">
+                      <div className="min-w-0 flex-1">
+                        <Quote aria-hidden="true" size={16} className="mb-2 rotate-180 fill-current text-primary-400" />
+                        <blockquote className="text-sm leading-6 text-slate-800 wrap-anywhere">{q.text}</blockquote>
+                        {q.page && <span className="mt-3 inline-block text-xs font-semibold text-primary-700">p. {q.page}</span>}
                       </div>
                       <button 
                         onClick={() => handleRemoveQuote(q.id)}
-                        className="opacity-0 group-hover:opacity-100 text-slate-300 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition-all self-start ml-2"
+                        aria-label="문장 삭제"
+                        className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-white hover:text-red-500"
                       >
                         <Trash2 size={16} />
                       </button>

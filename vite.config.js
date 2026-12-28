@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
           name: 'BookLog',
           short_name: 'BookLog',
           description: 'A personal book reading calendar and log',
-          theme_color: '#ffffff',
+          theme_color: '#faf6ef',
           icons: [
             {
               src: 'pwa-192x192.png',

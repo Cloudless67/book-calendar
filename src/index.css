@@ -2,17 +2,39 @@
 
 @theme {
   --font-sans: 'Inter', system-ui, sans-serif;
-  
-  --color-primary-50: #EEF2FF;
-  --color-primary-100: #E0E7FF;
-  --color-primary-200: #C7D2FE;
-  --color-primary-300: #A5B4FC;
-  --color-primary-400: #818CF8;
-  --color-primary-500: #6366F1;
-  --color-primary-600: #4F46E5;
-  --color-primary-700: #4338CA;
-  --color-primary-800: #3730A3;
-  --color-primary-900: #312E81;
+
+  /* Warm paper, ink and terracotta across existing Tailwind utilities. */
+  --color-slate-50: #faf6ef;
+  --color-slate-100: #f3ece2;
+  --color-slate-200: #e7dccd;
+  --color-slate-300: #d1bfae;
+  --color-slate-400: #998371;
+  --color-slate-500: #796452;
+  --color-slate-600: #644f40;
+  --color-slate-700: #513d31;
+  --color-slate-800: #3d2c23;
+  --color-slate-900: #302019;
+  --color-slate-950: #211610;
+
+  --color-primary-50: #fff1e7;
+  --color-primary-100: #ffdfc9;
+  --color-primary-200: #fac4a2;
+  --color-primary-300: #ed9e74;
+  --color-primary-400: #da794e;
+  --color-primary-500: #bc5430;
+  --color-primary-600: #a34325;
+  --color-primary-700: #86361f;
+  --color-primary-800: #702f20;
+  --color-primary-900: #57291e;
+
+  --color-emerald-50: #f6f6e9;
+  --color-emerald-100: #eceecf;
+  --color-emerald-200: #daddae;
+  --color-emerald-400: #9ca65f;
+  --color-emerald-500: #717c39;
+  --color-emerald-600: #5e692e;
+  --color-emerald-700: #4c552a;
+  --color-emerald-800: #404624;
 }
 
 @layer base {

@@ -1,8 +1,8 @@
-.recap-page { --paper:#f1ead8; --ink:#24244a; --accent:#e96243; background:var(--paper); color:var(--ink); min-height:100dvh; display:flex; flex-direction:column; padding:clamp(16px,4vw,56px) max(6vw,20px); overflow:hidden; touch-action:pan-y; }
-.recap-page.theme-1 { --paper:#253d37; --ink:#f8eccf; --accent:#d3e373; }
-.recap-page.theme-2 { --paper:#fcc278; --ink:#492742; --accent:#d5527b; }
-.recap-page.theme-3 { --paper:#d7d6f3; --ink:#362953; --accent:#6b64be; }
-.recap-page.theme-4 { --paper:#273453; --ink:#f3e8c7; --accent:#ea896b; }
+.recap-page { --paper:#f1ead8; --ink:#39271d; --accent:#ad4628; background:var(--paper); color:var(--ink); min-height:100dvh; display:flex; flex-direction:column; padding:clamp(16px,4vw,56px) max(6vw,20px); overflow:hidden; touch-action:pan-y; }
+.recap-page.theme-1 { --paper:#454525; --ink:#f8eccf; --accent:#ffcb79; }
+.recap-page.theme-2 { --paper:#fcc278; --ink:#502918; --accent:#a63624; }
+.recap-page.theme-3 { --paper:#f6d8c6; --ink:#50271f; --accent:#a54126; }
+.recap-page.theme-4 { --paper:#40271e; --ink:#f3e8c7; --accent:#ea896b; }
 .recap-bar,.recap-controls { display:flex; align-items:center; gap:14px; }
 .recap-bar b { font: bold 1.5rem Georgia,serif; }
 .recap-bar span,.recap-controls span { font-size:.85rem; font-weight:600; }

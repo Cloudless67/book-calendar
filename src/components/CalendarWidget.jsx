@@ -75,7 +75,7 @@ const CalendarWidget = ({ onOpenModal }) => {
       />
 
       {currentDate.month() === 11 && !monthStart.isAfter(dayjs(), 'month') && (
-        <Link to={`/recap/${currentDate.year()}`} state={{ from: "/" }} className="mb-5 flex items-center justify-between rounded-xl bg-indigo-950 px-5 py-4 font-bold text-white"><span>{currentDate.year()} 독서 리캡</span><span>보러 가기 →</span></Link>
+        <Link to={`/recap/${currentDate.year()}`} state={{ from: "/" }} className="mb-5 flex items-center justify-between rounded-xl bg-primary-900 px-5 py-4 font-bold text-white"><span>{currentDate.year()} 독서 리캡</span><span>보러 가기 →</span></Link>
       )}
 
       <div className="grid grid-cols-7 gap-0 lg:gap-4 mb-4">
